@@ -1,0 +1,17 @@
+{
+  "name": "공이 비서실",
+  "short_name": "공이 비서실",
+  "description": "유경 님만을 위한 슬라임 비서 공이의 아지트",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF6FF",
+  "theme_color": "#C9A7EB",
+  "icons": [
+    {
+      "src": "assets/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
