@@ -326,6 +326,166 @@
       text-align: right;
     }
 
+    /* 3D Flip Tarot Card */
+    .tarot-card-section {
+      background: linear-gradient(155deg, #2D1F4F 0%, #462F78 58%, #34245C 100%);
+      border: 1.5px solid #6E52A8;
+      border-radius: 24px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 28px rgba(45, 31, 79, 0.22);
+      color: #F7F1FF;
+    }
+
+    .tarot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .tarot-title {
+      font-family: 'Jua', sans-serif;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #FFE9B5;
+    }
+
+    .tarot-shuffle-btn {
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 233, 181, 0.16);
+      color: #FFE9B5;
+      border: 1px solid rgba(255, 233, 181, 0.45);
+      border-radius: 999px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    .tarot-deck {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      perspective: 900px;
+      margin-bottom: 10px;
+    }
+
+    .tarot-slot {
+      aspect-ratio: 2 / 3;
+      cursor: pointer;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.34, 1.35, 0.64, 1), opacity 0.3s ease;
+    }
+
+    .tarot-slot:active {
+      transform: scale(0.96);
+    }
+
+    .tarot-slot.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .tarot-slot.dimmed {
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .tarot-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .tarot-back {
+      background: radial-gradient(circle at 50% 35%, #5C3FA0 0%, #2C1D4F 100%);
+      border: 1.5px solid #E7C87D;
+      box-shadow: inset 0 0 0 3px rgba(231, 200, 125, 0.22);
+      color: #FFE9B5;
+    }
+
+    .tarot-back-symbol {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .tarot-back-num {
+      font-size: 11px;
+      letter-spacing: 1px;
+      opacity: 0.9;
+    }
+
+    .tarot-front {
+      background: linear-gradient(180deg, #FFFDF7 0%, #F5ECFF 100%);
+      border: 1.5px solid #E7C87D;
+      color: #362C47;
+      transform: rotateY(180deg);
+    }
+
+    .tarot-front-emoji {
+      font-size: 28px;
+      margin-bottom: 4px;
+      transition: transform 0.2s ease;
+    }
+
+    .tarot-front.reversed .tarot-front-emoji {
+      transform: rotate(180deg);
+    }
+
+    .tarot-front-name {
+      font-family: 'Jua', sans-serif;
+      font-size: 13px;
+      line-height: 1.2;
+      color: #462F78;
+    }
+
+    .tarot-front-dir {
+      font-size: 10px;
+      margin-top: 3px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #E9DCFA;
+      color: #6B3FD1;
+      font-weight: 700;
+    }
+
+    .tarot-front.reversed .tarot-front-dir {
+      background: #FFE8E8;
+      color: #C24141;
+    }
+
+    .tarot-result {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 233, 181, 0.28);
+      border-radius: 16px;
+      padding: 12px 13px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #FAF6FF;
+    }
+
+    .tarot-result strong {
+      color: #FFE9B5;
+    }
+
+    .tarot-hint {
+      font-size: 11px;
+      color: rgba(247, 241, 255, 0.72);
+      text-align: center;
+      margin-top: 7px;
+    }
+
     /* Stats Grid */
     .stats-grid {
       display: grid;
@@ -603,6 +763,41 @@
       </div>
 
       <div class="fortune-note">참고: 사주술사 12/26 · 매일 아침 8시 업데이트 (재미로 가볍게 봐주세요!)</div>
+    </section>
+
+    <!-- 3D 플립 타로 카드 -->
+    <section class="tarot-card-section" id="tarot-section">
+      <div class="tarot-head">
+        <div class="tarot-title">🃏 오늘의 원카드 타로</div>
+        <button class="tarot-shuffle-btn" onclick="shuffleTarot()">다시 섞기 🔀</button>
+      </div>
+      <div class="tarot-deck" id="tarot-deck">
+        <div class="tarot-slot" onclick="flipTarot(0)">
+          <div class="tarot-face tarot-back">
+            <div class="tarot-back-symbol">🌙</div>
+            <div class="tarot-back-num">I</div>
+          </div>
+          <div class="tarot-face tarot-front" id="tarot-front-0"></div>
+        </div>
+        <div class="tarot-slot" onclick="flipTarot(1)">
+          <div class="tarot-face tarot-back">
+            <div class="tarot-back-symbol">✨</div>
+            <div class="tarot-back-num">II</div>
+          </div>
+          <div class="tarot-face tarot-front" id="tarot-front-1"></div>
+        </div>
+        <div class="tarot-slot" onclick="flipTarot(2)">
+          <div class="tarot-face tarot-back">
+            <div class="tarot-back-symbol">⭐</div>
+            <div class="tarot-back-num">III</div>
+          </div>
+          <div class="tarot-face tarot-front" id="tarot-front-2"></div>
+        </div>
+      </div>
+      <div class="tarot-result" id="tarot-result">
+        마음속으로 가볍게 질문을 떠올리고 <strong>카드 한 장</strong>을 톡 눌러 뒤집어 보세요!
+      </div>
+      <div class="tarot-hint">메이저 아르카나 22장 · 정방향/역방향</div>
     </section>
 
     <div class="stats-grid">
@@ -895,6 +1090,79 @@
       else dEl.textContent = "확인 완료";
     })();
 
+    // 메이저 아르카나 22장 3D 뒤집기 타로
+    const majorArcana = [
+      { name: "바보", emoji: "🎒", up: "새로운 시작·자유! 가볍게 첫걸음을 떼면 뜻밖의 즐거움이 따라와요.", rev: "조금만 더 살피고 움직여도 늦지 않아요. 서두름은 잠깐 내려두기!" },
+      { name: "마법사", emoji: "🪄", up: "유경 님 안에 답과 재주가 다 있어요. 생각한 걸 바로 실행해 볼 타이밍!", rev: "에너지가 흩어지기 쉬워요. 오늘은 딱 한 가지에만 집중해요." },
+      { name: "여사제", emoji: "🌙", up: "직감이 반짝이는 날! 조용히 내 마음의 소리를 믿어 보세요.", rev: "머리로만 재다 보면 피곤해요. 잠깐 쉬면서 감각을 되찾아요." },
+      { name: "여황제", emoji: "🌸", up: "풍요롭고 따뜻한 흐름이에요. 나를 아끼고 맛있는 거 챙겨 먹는 날!", rev: "지출이나 감정 소모를 살짝 조절하면 마음이 훨씬 편안해져요." },
+      { name: "황제", emoji: "👑", up: "흔들리지 않는 기준이 빛을 발해요. 계획한 대로 척척 풀리는 흐름!", rev: "너무 완벽하려 애쓰지 않아도 괜찮아요. 유연하게 한 발 물러서기." },
+      { name: "교황", emoji: "🕊️", up: "믿을 만한 사람이나 경험자의 조언이 큰 도움이 돼요.", rev: "남의 기준 대신 나한테 딱 맞는 방식을 골라도 되는 날이에요." },
+      { name: "연인", emoji: "💞", up: "기분 좋은 연결과 선택의 운! 마음이 따뜻해지는 대화가 찾아와요.", rev: "고민이 길어지면 마음이 답답해요. 솔직하게 원하는 걸 말해 보세요." },
+      { name: "전차", emoji: "🏁", up: "추진력 최고! 미뤄 둔 일도 오늘은 시원하게 돌파할 수 있어요.", rev: "잠깐 멈춰 방향을 점검할 때예요. 무리한 속도전은 패스!" },
+      { name: "힘", emoji: "🦁", up: "부드럽지만 단단한 용기가 있는 날. 차분하게 넘기면 다 해결돼요!", rev: "오늘은 스스로에게 엄격하게 굴지 말고 따뜻한 응원 한 마디 건네기." },
+      { name: "은둔자", emoji: "🕯️", up: "혼자만의 아늑한 시간이 보약이에요. 생각 정리와 휴식에 최고!", rev: "너무 오래 동굴에 있지 말고 반가운 사람에게 안부 한 줄 톡 보내기." },
+      { name: "운명의 수레바퀴", emoji: "🎡", up: "좋은 전환점이 슬쩍 다가와요! 흐름을 기분 좋게 타 보세요.", rev: "예상과 다르게 흘러가도 괜찮아요. 곧 더 좋은 타이밍이 와요." },
+      { name: "정의", emoji: "⚖️", up: "균형과 정리가 깔끔하게 맞는 날! 공정한 결과와 시원한 결론이 보여요.", rev: "결정이 애매하면 조건을 한 번 더 확인하고 내일 답해도 좋아요." },
+      { name: "매달린 사람", emoji: "🙃", up: "시각을 살짝만 바꾸면 안 보이던 답이 쏙! 잠깐 쉬어가는 지혜.", rev: "괜히 참느라 지칠 수 있어요. 안 맞는 건 가볍게 내려두세요." },
+      { name: "죽음", emoji: "🦋", up: "낡은 걸 비우면 더 예쁜 새 판이 열려요! 홀가분한 리셋 타이밍.", rev: "아쉬움에 머무르지 말고 오늘부터 작은 변화 하나만 시작해 봐요." },
+      { name: "절제", emoji: "🍵", up: "조화와 평온의 카드! 적당한 휴식과 리듬이 하루를 반짝이게 해요.", rev: "무리한 야근·과식은 노노! 물 한 잔 마시고 속도 조절해요." },
+      { name: "악마", emoji: "🍫", up: "달달한 유혹이 강할 수 있어요. 즐길 땐 즐기되 선만 살짝 지키기!", rev: "묶여 있던 습관이나 고민에서 벗어날 좋은 기회가 찾아왔어요." },
+      { name: "탑", emoji: "⚡", up: "깜짝 반전이 생길 수 있지만, 덕분에 훨씬 단단한 새 출발이 가능해요.", rev: "미리 살핀 덕분에 큰 흔들림은 비껴가는 흐름! 차분함을 유지해요." },
+      { name: "별", emoji: "⭐", up: "희망과 영감이 반짝이는 대박 카드! 바라는 일이 밝게 흘러가요.", rev: "작은 걱정 때문에 빛을 가리지 마요. 이미 잘 가고 있어요!" },
+      { name: "달", emoji: "🌌", up: "감성이 풍부해지는 날. 그림일기나 음악 감상으로 힐링해 보세요.", rev: "막연한 불안이 걷히고 사실이 또렷하게 보이기 시작해요." },
+      { name: "태양", emoji: "☀️", up: "환하게 웃는 날! 기분 좋은 소식과 활력이 듬뿍 따라와요.", rev: "구름이 잠깐 지나갈 뿐이에요. 곧 다시 맑게 개어 올라요!" },
+      { name: "심판", emoji: "🔔", up: "반가운 연락이나 좋은 평가가 들려오는 날! 그동안의 수고가 빛나요.", rev: "지난 일에 발목 잡히지 말고 오늘의 나를 먼저 토닥여 주세요." },
+      { name: "세계", emoji: "🌍", up: "멋진 완성과 만족감! 한 챕터가 예쁘게 마무리되는 기분 좋은 카드.", rev: "마무리가 코앞이에요. 마지막 체크 하나만 챙기면 퍼펙트!" }
+    ];
+
+    let tarotRound = [];
+    let tarotPicked = false;
+
+    function pickThreeTarot() {
+      const pool = [...majorArcana].sort(() => Math.random() - 0.5).slice(0, 3);
+      return pool.map(card => ({ ...card, reversed: Math.random() < 0.35 }));
+    }
+
+    function renderTarotDeck() {
+      tarotRound = pickThreeTarot();
+      tarotPicked = false;
+      for (let i = 0; i < 3; i++) {
+        const slot = document.querySelectorAll(".tarot-slot")[i];
+        slot.classList.remove("flipped", "dimmed");
+        const c = tarotRound[i];
+        const front = document.getElementById(`tarot-front-${i}`);
+        front.className = "tarot-face tarot-front" + (c.reversed ? " reversed" : "");
+        front.innerHTML = `
+          <div class="tarot-front-emoji">${c.emoji}</div>
+          <div class="tarot-front-name">${c.name}</div>
+          <div class="tarot-front-dir">${c.reversed ? "역방향" : "정방향"}</div>
+        `;
+      }
+      document.getElementById("tarot-result").innerHTML =
+        '마음속으로 가볍게 질문을 떠올리고 <strong>카드 한 장</strong>을 톡 눌러 뒤집어 보세요!';
+    }
+
+    function flipTarot(idx) {
+      if (tarotPicked) return;
+      tarotPicked = true;
+      const slots = document.querySelectorAll(".tarot-slot");
+      slots.forEach((s, i) => {
+        if (i === idx) s.classList.add("flipped");
+        else s.classList.add("dimmed");
+      });
+      const c = tarotRound[idx];
+      const dirText = c.reversed ? "역방향" : "정방향";
+      const meaning = c.reversed ? c.rev : c.up;
+      document.getElementById("tarot-result").innerHTML =
+        `<strong>${c.emoji} ${c.name} (${dirText})</strong><br/>${meaning}`;
+    }
+
+    function shuffleTarot() {
+      renderTarotDeck();
+    }
+
+    renderTarotDeck();
     renderChecks();
   </script>
 </body>
