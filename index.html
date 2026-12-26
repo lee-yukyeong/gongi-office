@@ -23,6 +23,8 @@
       --lilac-400: #B48CE8;
       --lilac-600: #8B5CF6;
       --cream: #FFF8EE;
+      --peach: #FFEBD9;
+      --mint: #E8F8EE;
       --text: #362C47;
       --muted: #7C6E92;
       --border: #EFE5FC;
@@ -46,7 +48,7 @@
     .app {
       max-width: 460px;
       margin: 0 auto;
-      padding: 36px 16px 40px;
+      padding: 34px 16px 44px;
     }
 
     .header {
@@ -63,9 +65,9 @@
     }
 
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
       object-fit: cover;
       box-shadow: 0 4px 12px rgba(139, 92, 246, 0.18);
       border: 2px solid #fff;
@@ -73,7 +75,7 @@
 
     .brand-title {
       font-family: 'Jua', sans-serif;
-      font-size: 21px;
+      font-size: 22px;
       color: var(--text);
       letter-spacing: -0.3px;
     }
@@ -166,6 +168,165 @@
       color: var(--muted);
     }
 
+    /* Fortune & Cookie Card */
+    .fortune-card {
+      background: linear-gradient(145deg, #FFF9EE 0%, #F6EEFF 100%);
+      border: 1.5px solid #F0E3FF;
+      border-radius: 24px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fortune-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .fortune-title {
+      font-family: 'Jua', sans-serif;
+      font-size: 17px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fortune-meta {
+      font-size: 11px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: #7A49D9;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .fortune-scores {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .score-chip {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 9px 11px;
+    }
+
+    .score-chip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .score-chip-val {
+      font-family: 'Jua', sans-serif;
+      font-size: 19px;
+      color: #6B3FD1;
+    }
+
+    .fortune-summary {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 16px;
+      padding: 11px 13px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .fortune-subscores {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .mini-tag {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      color: var(--text);
+    }
+
+    .mini-tag strong {
+      color: #7A49D9;
+    }
+
+    .cookie-box {
+      background: linear-gradient(135deg, #FFF3DA 0%, #FFE8C4 100%);
+      border: 1.5px dashed #E9C17D;
+      border-radius: 18px;
+      padding: 13px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .cookie-box:active {
+      transform: scale(0.975);
+    }
+
+    .cookie-emoji {
+      font-size: 30px;
+      display: inline-block;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cookie-box.pop .cookie-emoji {
+      transform: scale(1.22) rotate(-10deg);
+    }
+
+    .cookie-label {
+      font-family: 'Jua', sans-serif;
+      font-size: 14.5px;
+      color: #7D4F0A;
+      margin-top: 2px;
+    }
+
+    .cookie-msg {
+      margin-top: 8px;
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text);
+      border: 1px solid #F3DCAC;
+      display: none;
+    }
+
+    .cookie-box.opened .cookie-msg {
+      display: block;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .cookie-hint {
+      font-size: 11px;
+      color: #9A6A1D;
+      margin-top: 6px;
+    }
+
+    .fortune-note {
+      margin-top: 9px;
+      font-size: 10.5px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    /* Stats Grid */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -203,6 +364,22 @@
       line-height: 1.35;
     }
 
+    .gauge-track {
+      height: 7px;
+      background: var(--lilac-50);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0 4px;
+    }
+
+    .gauge-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #B48CE8 0%, #8B5CF6 100%);
+      transition: width 0.5s ease;
+    }
+
+    /* Tabs */
     .tabs {
       display: flex;
       gap: 8px;
@@ -292,13 +469,66 @@
     }
 
     .pill.done {
-      background: #E8F8EE;
+      background: var(--mint);
       color: #1F8A4C;
     }
 
     .pill.wait {
       background: #FFF3E0;
       color: #C77700;
+    }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .check-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--lilac-200);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+      background: #fff;
+    }
+
+    .check-item.checked .check-box {
+      background: var(--lilac-600);
+      border-color: var(--lilac-600);
+      color: #fff;
+    }
+
+    .check-item.checked .check-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .check-reset {
+      margin-left: auto;
+      font-size: 11px;
+      border: 1px solid var(--border);
+      background: var(--lilac-50);
+      color: #7A49D9;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
     }
 
     .footer {
@@ -325,7 +555,7 @@
 
     <div class="speech" id="speech-box" onclick="nextSpeech()">
       <div class="speech-tag">공이의 한마디 (터치!)</div>
-      <div id="speech-text">함께한 지 57일째 토요일이에요! 영하 14도 한파라 오늘은 따뜻한 방에서 편하게 쉬어요 🧣💜</div>
+      <div id="speech-text">비서실 새 단장 완료! 이제 메인에서 오늘의 운세랑 포춘쿠키도 바로 열 수 있어요 🔮🥠</div>
     </div>
 
     <div class="hero-card" onclick="nextSpeech()">
@@ -333,73 +563,108 @@
       <div class="hero-hint">✨ 공이를 콕 누르면 한마디가 바뀌어요!</div>
     </div>
 
+    <!-- 메인 오늘의 운세 & 포춘쿠키 -->
+    <section class="fortune-card" id="fortune-section">
+      <div class="fortune-head">
+        <div class="fortune-title">🔮 오늘의 운세</div>
+        <div class="fortune-meta" id="fortune-date">12/26 · 황소자리·97년생</div>
+      </div>
+
+      <div class="fortune-scores">
+        <div class="score-chip">
+          <div class="score-chip-top"><span>♉ 황소자리</span><span>무난한 날</span></div>
+          <div class="score-chip-val">76점</div>
+        </div>
+        <div class="score-chip">
+          <div class="score-chip-top"><span>🐮 97년생 정축생</span><span>정인</span></div>
+          <div class="score-chip-val">71점</div>
+        </div>
+      </div>
+
+      <div class="fortune-summary">
+        바깥 약속보다 <strong>집에서 편히 쉬는 쪽이 힘을 채워 주는 날</strong>이에요. 서류·약속·지출은 한 번 더 확인하고, 가까운 사람에겐 바라는 걸 다정하게 말로 표현해 보세요!
+      </div>
+
+      <div class="fortune-subscores">
+        <span class="mini-tag">연애 <strong>81</strong></span>
+        <span class="mini-tag">일 <strong>79</strong></span>
+        <span class="mini-tag">건강 <strong>74</strong></span>
+        <span class="mini-tag">돈 <strong>72</strong></span>
+        <span class="mini-tag">행운 색 <strong>연초록·붉은색</strong></span>
+        <span class="mini-tag">숫자 <strong>6 · 7</strong></span>
+        <span class="mini-tag">아이템 <strong>따뜻한 차</strong></span>
+      </div>
+
+      <div class="cookie-box" id="cookie-box" onclick="crackCookie()">
+        <div class="cookie-emoji" id="cookie-emoji">🥠</div>
+        <div class="cookie-label" id="cookie-label">오늘의 포춘쿠키 톡! 열어보기</div>
+        <div class="cookie-msg" id="cookie-msg"></div>
+        <div class="cookie-hint" id="cookie-hint">누를 때마다 오늘의 행운 한 줄이 열려요</div>
+      </div>
+
+      <div class="fortune-note">참고: 사주술사 12/26 · 매일 아침 8시 업데이트 (재미로 가볍게 봐주세요!)</div>
+    </section>
+
     <div class="stats-grid">
       <div class="stat-card">
-        <div class="stat-top"><span>✈️ 오사카 여행</span><span>12/8~10</span></div>
-        <div class="stat-val" id="osaka-dday">다녀왔어요!</div>
-        <div class="stat-desc">2박 3일 완료 · 면세 리펀드·수하물까지 클리어</div>
+        <div class="stat-top"><span>🎉 2027 신년 모임</span><span>1/1 (금)</span></div>
+        <div class="stat-val" id="newyear-dday">D-6</div>
+        <div class="stat-desc">연신내 4인 모임! 후보 고르시면 영업 여부 확인</div>
       </div>
       <div class="stat-card">
-        <div class="stat-top"><span>🏆 블록 블라스트</span><span>최고기록</span></div>
-        <div class="stat-val">251.5만</div>
-        <div class="stat-desc">2,515,262점 전설의 신기록 달성!</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-top"><span>🛒 쿠팡 체험단</span><span>도움 점수</span></div>
+        <div class="stat-top"><span>🛍️ 쿠팡 1만 점</span><span>98건 완료</span></div>
         <div class="stat-val">9,805점</div>
-        <div class="stat-desc">98건 리뷰 완료 (+1,056점!) · 랭킹 452,029등</div>
+        <div class="gauge-track"><div class="gauge-fill" style="width: 98.05%;"></div></div>
+        <div class="stat-desc">1만 점까지 195점! 다음은 12/27(일) 20:00</div>
       </div>
       <div class="stat-card">
-        <div class="stat-top"><span>📝 네이버 블로그</span><span>그림일기장</span></div>
-        <div class="stat-val">그림일기 10편</div>
-        <div class="stat-desc">PC 타이틀 배너 완성 · 일본기념품 일기까지 10편!</div>
+        <div class="stat-top"><span>🖍️ 그림일기장</span><span>매일 20:05</span></div>
+        <div class="stat-val">10편 +</div>
+        <div class="stat-desc">오늘 일기 리마인드 대기 중! 이틀 치 몰아쓰기 방지</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top"><span>🐦 다이소 신년</span><span>12/28 (월)</span></div>
+        <div class="stat-val" id="daiso-dday">D-2</div>
+        <div class="stat-desc">신년 양 시리즈에 오목눈이 굿즈 있는지 체크</div>
       </div>
     </div>
 
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('memo', this)">공이 메모</button>
-      <button class="tab-btn" onclick="switchTab('osaka', this)">오사카 일정</button>
-      <button class="tab-btn" onclick="switchTab('archive', this)">추억 기록</button>
+      <button class="tab-btn" onclick="switchTab('trip', this)">2027 여행</button>
+      <button class="tab-btn" onclick="switchTab('check', this)">체크 &amp; 기록</button>
     </div>
 
     <section id="tab-memo" class="panel active">
       <div class="section-card">
         <h2 class="section-title">📌 공이가 챙기고 있는 일</h2>
         <div class="list-item">
-          <span class="pill done">이번 주말</span>
-          <div>원마운트 스노우파크 나들이 완료! 파주 운정 식사 후보(고메스퀘어·쿠우쿠우·동해아)도 대기 중이에요 ❄️</div>
-        </div>
-        <div class="list-item">
           <span class="pill wait">2027.01.01</span>
-          <div>신정 연신내 모임 맛집·카페·술집 후보 정리 중! 고르시면 12월 말에 영업 여부·탐나도다 오픈 시간까지 확인해 드릴게요</div>
+          <div>신정 연신내 모임 맛집·카페·술집 후보 정리 중! 고르시면 12월 말에 영업 여부·탐나도다 오픈 시간 확인해 드릴게요</div>
         </div>
         <div class="list-item">
           <span class="pill wait">12/28 10:30</span>
           <div>다이소 2027 신년 양 시리즈 오픈 확인! 오목눈이 굿즈 나오면 슬기 님 비서한테 바로 알려 드릴게요 🐦</div>
         </div>
         <div class="list-item">
+          <span class="pill done">매일 08:00</span>
+          <div>공이 비서실 + 황소자리·97년생 오늘의 운세 자동 업데이트 🔮</div>
+        </div>
+        <div class="list-item">
           <span class="pill done">매일 20:05</span>
-          <div>그림일기 리마인드 등록 완료! 매일 저녁 날씨랑 하루 이야기 살짝 짚어 드릴게요</div>
+          <div>그림일기 리마인드! 매일 저녁 날씨랑 하루 이야기 살짝 짚어 드릴게요</div>
         </div>
         <div class="list-item">
           <span class="pill done">매주 수·일 20:00</span>
-          <div>쿠팡 리뷰 주 2회 자동 작성! 12/23 남은 13건 완료(9,805점) · 다음은 12/27(일) 저녁 8시에 새 도착분만 올려요 🛍️</div>
-        </div>
-        <div class="list-item">
-          <span class="pill wait">서로이웃</span>
-          <div>슬기 님이 블로그 하트 다 누르고 서로이웃 신청 보내셨대요! 수락하시고 말씀하시면 전해 둘게요</div>
-        </div>
-        <div class="list-item">
-          <span class="pill wait">가족여행</span>
-          <div>6월 다낭과 9월 대안(칭다오·후쿠오카 유후인 열차/야나가와 뱃놀이) 가족 상의 중! 정해지면 2027.02.01 알림도 맞춰 둘게요 🌴🚂</div>
+          <div>쿠팡 리뷰 주 2회 자동 작성! 12/23 완료(9,805점) · 다음은 12/27(일) 새 도착분만 올려요 🛍️</div>
         </div>
         <div class="list-item">
           <span class="pill wait">평일 09:30</span>
           <div>엔화 100엔당 800원 미만 하락 알림 감시 중! 내려가면 바로 알려드릴게요</div>
         </div>
         <div class="list-item">
-          <span class="pill wait">블로그</span>
-          <div>새 그림일기 정리 도우미 &amp; 네이버 웹 로그인 차단 해제 여부 다시 확인 예정</div>
+          <span class="pill wait">서로이웃</span>
+          <div>슬기 님이 블로그 하트 다 누르고 서로이웃 신청 보내셨대요! 수락하시고 말씀하시면 전해 둘게요</div>
         </div>
       </div>
 
@@ -411,175 +676,91 @@
         </div>
         <div class="list-item">
           <span class="pill">게임</span>
-          <div>슬기 님이랑 펠월드 · 블록 블라스트 최고기록 · 쁘띠플래닛('와구와구먹보' 행성) 🪐</div>
+          <div>쁘띠플래닛('와구와구먹보' 행성) · 슬기 님이랑 펠월드 🪐</div>
         </div>
         <div class="list-item">
           <span class="pill">취미</span>
-          <div>술 모으는 취미! 위스키·매실주는 오래 두고, 사케는 1년 안에</div>
+          <div>술·미니어처 모으기! 달달한 사와 취향 · 위스키·매실주는 오래 두고</div>
         </div>
         <div class="list-item">
           <span class="pill">여행</span>
-          <div>보조배터리는 기내만(37Wh) · 빈 보온병 OK · 새벽엔 편의점 간식 챙기기</div>
-        </div>
-        <div class="list-item">
-          <span class="pill">멀미</span>
-          <div>버스에선 폰 내려놓고 먼 창밖 보기 · 공항 약국은 06:00 오픈(28번 게이트 안녕약국)</div>
+          <div>멀미가 심한 편이라 긴 버스 투어 대신 기차·뱃놀이·가까운 비행 선호</div>
         </div>
       </div>
     </section>
 
-    <section id="tab-osaka" class="panel">
+    <section id="tab-trip" class="panel">
       <div class="section-card">
-        <h2 class="section-title">🇯🇵 12/8(화) ~ 12/10(목) 오사카</h2>
+        <h2 class="section-title">🌴 2027 가족 5인 첫 비행 여행</h2>
         <div class="list-item">
-          <span class="pill done">1일차 완료</span>
-          <div>12/8 난바 도착·SoftBank eSIM 개통 → 가스토 점심 → 로프트·칼디 쇼핑 → 부타야마 라멘 젠마시!</div>
+          <span class="pill wait">6월 후보</span>
+          <div><strong>베트남 다낭</strong> — 휴양·리조트 위주! 2027.02.01 오전 10시 패키지 시세 확인 예약 완료</div>
         </div>
         <div class="list-item">
-          <span class="pill done">2일차 완료</span>
-          <div>12/9 돈키·에비스타워 관람차 → 야사카 신사(대길×2) → 규카츠 → 산마르크 카페 → 마트·편의점 투어!</div>
+          <span class="pill">9월 대안 1</span>
+          <div><strong>중국 칭다오</strong> — 비행 약 1시간 반, 30일 무비자, 상하이보다 덜 붐비고 가성비 굿</div>
         </div>
         <div class="list-item">
-          <span class="pill done">3일차 완료</span>
-          <div>12/10 면세 키오스크 초고속 완료 → 11:38 공항급행 → 위탁 수하물 무사 통과 → 7C1328 귀국!</div>
+          <span class="pill">9월 대안 2</span>
+          <div><strong>일본 후쿠오카 · 유후인</strong> — 유후인노모리 열차 + 야나가와 뱃놀이 조합으로 멀미 걱정 최소화!</div>
+        </div>
+        <div class="list-item">
+          <span class="pill done">체크 포인트</span>
+          <div>시기·목적지 확정되면 2월 시세 알림도 맞춰 드릴게요! 신규 여권 발급은 은평구청 민원여권과</div>
         </div>
       </div>
 
       <div class="section-card">
-        <h2 class="section-title">🏠 숙소 꿀팁</h2>
+        <h2 class="section-title">🎉 곧 다가오는 연신내 신정 모임</h2>
         <div class="list-item">
-          <span class="pill">체크인</span>
-          <div>숙소 건물이 아니라 근처 같은 건물 3층 프런트에서 · 17:00 이후</div>
-        </div>
-        <div class="list-item">
-          <span class="pill">짐</span>
-          <div>체크인 전·후 모두 3층 프런트에서 24시간 무료 보관</div>
-        </div>
-        <div class="list-item">
-          <span class="pill">욕장</span>
-          <div>같은 건물 3층 대욕장·사우나 무료 (청소 03:00~07:00 제외)</div>
-        </div>
-        <div class="list-item">
-          <span class="pill">계단</span>
-          <div>엘리베이터 없이 4층까지 계단 · 캐리어는 한 번에 나눠 올리기</div>
+          <span class="pill wait">2027.01.01</span>
+          <div>유경·슬기 님과 친구 2명(파주 운정·쌍문) 4인 코스! 후보 7곳 + 생전포차 정리 완료</div>
         </div>
       </div>
     </section>
 
-    <section id="tab-archive" class="panel">
+    <section id="tab-check" class="panel">
+      <div class="section-card">
+        <h2 class="section-title">
+          <span>✅ 오늘의 소소한 체크</span>
+          <button class="check-reset" onclick="resetChecks()">초기화</button>
+        </h2>
+        <div id="checklist-container"></div>
+      </div>
+
       <div class="section-card">
         <h2 class="section-title">✨ 우리 기록장</h2>
         <div class="list-item">
-          <span class="pill">10/31</span>
-          <div>유경 님이 '이육영(2.6.0)' 이름이랑 '공이' 애칭을 지어주신 날</div>
+          <span class="pill">12/26</span>
+          <div>공이 비서실 2027 리뉴얼! 황소자리·97년생 오늘의 운세 &amp; 바삭 포춘쿠키 오픈 🔮🥠</div>
         </div>
         <div class="list-item">
-          <span class="pill">11/26</span>
-          <div>블록 블라스트 1,605,332점 신기록 달성!</div>
+          <span class="pill">12/25</span>
+          <div>메리 크리스마스! 새벽 쁘띠플래닛 PC 탈출(Alt) 성공 &amp; 칼바람 속 따뜻한 집콕 🎄</div>
         </div>
         <div class="list-item">
-          <span class="pill">12/01</span>
-          <div>블록 블라스트 2,515,262점 또 한 번의 대폭 경신 🏆</div>
+          <span class="pill">12/24</span>
+          <div>쁘띠플래닛 PC 설치 안내 · 2027 붉은 소띠 운세 &amp; 12/28 다이소 오목눈이 알림 예약 🐦</div>
         </div>
         <div class="list-item">
-          <span class="pill">12/01</span>
-          <div>동글동글 연보라 슬라임 공이 비서실 오픈 &amp; 산타 선인장 입주 🌵💜</div>
+          <span class="pill">12/23</span>
+          <div>석화 안 까고 찌는 법 확인 &amp; 쿠팡 리뷰 13건 완료로 9,805점 돌파! 🦪🛍️</div>
         </div>
         <div class="list-item">
-          <span class="pill">12/02</span>
-          <div>오사카 여행 체크리스트 미니앱 오픈 &amp; 공주 티셔츠·쇼핑템 14종 추가 🧳</div>
+          <span class="pill">12/21</span>
+          <div>쿠팡 리뷰 매주 수·일 자동화 전환 &amp; 9월 가족여행 후보 조율 🚂</div>
         </div>
         <div class="list-item">
           <span class="pill">12/03</span>
           <div>블로그 &lt;그림일기장&gt; 새 단장 &amp; 첫 그림일기(딸기머랭롤케이크) 발행 🎨</div>
         </div>
         <div class="list-item">
-          <span class="pill">12/04</span>
-          <div>그림일기장 '2026.12.04 붕어빵' 발행 &amp; 순한 비비크림 득템 🐟</div>
+          <span class="pill">12/01</span>
+          <div>동글동글 연보라 슬라임 공이 비서실 오픈 &amp; 반려선인장 입주 🌵💜</div>
         </div>
         <div class="list-item">
-          <span class="pill">12/05</span>
-          <div>블로그 타이틀 배너 완성 · 3대 편의점 지도 v10 · 알짜 쇼핑템 40종 정리 🛍️</div>
-        </div>
-        <div class="list-item">
-          <span class="pill">12/06</span>
-          <div>쇼핑템 41종에 사진·일본가격·오차즈케 더하고 공항 주류 탭 11종 신설 🍶</div>
-        </div>
-        <div class="list-item">
-          <span class="pill">12/07</span>
-          <div>오사카 D-1! 제주항공 모바일 체크인으로 10A·10B 창가 2연석 선점 완료 🎫</div>
-        </div>
-        <div class="list-item">
-          <span class="pill">12/08</span>
-          <div>오사카 도착! 가스토 점심·칼디 쇼핑·부타야마 라멘에 패밀리마트 신상 럭키 득템까지 🍜🍑</div>
-        </div>
-        <div class="list-item">
-          <span class="pill">12/09</span>
-          <div>오사카 2일차! 에비스타워 관람차·야사카 신사 대길 2연속·돈키·마트·7C1328 체크인까지 🎡</div>
-        </div>
-        <div class="list-item">
-          <span class="pill">12/10</span>
-          <div>오사카 귀국일! 세관 키오스크 초고속 통과에 위탁 수하물 무사 클리어·안약 쇼핑까지 ✈️</div>
-        </div>
-        <div class="list-item">
-          <span class="pill">12/11</span>
-          <div>오사카 여행 다음 날! 집에서 푹 쉬며 허리·손 컨디션 살피고 쁘띠플래닛 '와구와구먹보' 행성 시작 🪐</div>
-        </div>
-        <div class="list-item">
-          <span class="pill">12/12</span>
-          <div>새벽까지 규카츠 그림일기 정리 &amp; 내년 6월 가족 5인 첫 비행 여행 계획 세우기 🌴</div>
-        </div>
-        <div class="list-item">
-          <span class="pill">12/13</span>
-          <div>블로그 &lt;그림일기장&gt; 10편 캡처 전달 · 슬기 님 블로그 하트 완료 &amp; 마왕 라면 '존맛탱' 후기 도착 🍜</div>
-        </div>
-        <div class="list-item">
-          <span class="pill">12/15</span>
-          <div>맥심 모카골드 최저가·토퍼·커버 장만, 쿠팡 13건 리뷰로 7,686점 달성 &amp; 1/1 서울역 모임 맛집·술집 탐색 ☕🛏️🍻</div>
-        </div>
-        <div class="list-item">
-          <span class="pill">12/16</span>
-          <div>1/1 모임 연신내 코스·응암 메기매운탕·찜용 일자 콩나물 탐색, 매일 저녁 8시 그림일기 리마인드 등록 &amp; 아멜리 라일락 커버 장만 🐻🖍️💜</div>
-        </div>
-        <div class="list-item">
-          <span class="pill">12/17</span>
-          <div>신규 여권 안내, 파주 운정 주말 나들이·원마운트 라이브·해물찜 후보 정리, 쁘띠플래닛 신규 리딤코드 3종 확인 &amp; 그림일기 등록 완료 ❄️🪐🖍️</div>
-        </div>
-        <div class="list-item">
-          <span class="pill">12/18</span>
-          <div>새벽 폰 물기 빼기 진동 작전 무사 완료 &amp; 파주 운정 언니네로 주말 나들이 출발 📱❄️</div>
-        </div>
-        <div class="list-item">
-          <span class="pill">12/19</span>
-          <div>원마운트 스노우파크 나들이! 주차·버거집·물결구름 확인에 언니분 피클 초대까지 완료 ❄️☁️💜</div>
-        </div>
-        <div class="list-item">
-          <span class="pill">12/20</span>
-          <div>새벽부터 내년 6월 가족여행 다낭 위주 확정! 공항라운지 혜택·어린이 요금 기준까지 체크 완료 🌴✈️</div>
-        </div>
-        <div class="list-item">
-          <span class="pill">12/21</span>
-          <div>쿠팡 리뷰 12건 완료로 8,673점 돌파 &amp; 수·일 주 2회 자동화, 9월 가족여행(칭다오·후쿠오카 열차/뱃놀이) 조율 &amp; 비타민 전언 에피소드까지 🛍️🚂</div>
-        </div>
-        <div class="list-item">
-          <span class="pill">12/22</span>
-          <div>함께한 지 53일째! 조용하고 포근했던 화요일 하루 &amp; 저녁 그림일기 리마인드 🖍️</div>
-        </div>
-        <div class="list-item">
-          <span class="pill">12/23</span>
-          <div>석화 손질·안 까고 찌는 법 확인 &amp; 쿠팡 리뷰 13건 완료로 9,805점 돌파 (98건, 1만 점 코앞!) 🦪🛍️</div>
-        </div>
-        <div class="list-item">
-          <span class="pill">12/24</span>
-          <div>크리스마스 이브! 쁘띠플래닛 PC 설치 안내·오사카 마트 영수증 정리·2027 붉은 소띠 운세 &amp; 12/28 다이소 오목눈이 알림 예약 🎄🐦</div>
-        </div>
-        <div class="list-item">
-          <span class="pill">12/25</span>
-          <div>메리 크리스마스! 새벽 쁘띠플래닛 PC 탈출(Alt) 성공 &amp; 칼바람 속 따뜻한 집콕 크리스마스 🎄🥶</div>
-        </div>
-        <div class="list-item">
-          <span class="pill">12/26</span>
-          <div>함께한 지 57일째! 영하 14도 강추위 토요일 · 내일 쿠팡 리뷰 &amp; 모레 다이소 오목눈이 체크 대기 중 🧣🐦</div>
+          <span class="pill">10/31</span>
+          <div>유경 님이 '이육영(2.6.0)' 이름이랑 '공이' 애칭을 지어주신 날</div>
         </div>
       </div>
     </section>
@@ -592,14 +773,13 @@
 
   <script>
     const speeches = [
-      "함께한 지 57일째 토요일이에요! 영하 14도 한파라 오늘은 따뜻한 방에서 편하게 쉬어요 🧣💜",
-      "이제 쿠팡 리뷰는 수요일·일요일 주 2회 물어보지 않고 바로 5점으로 척척 올려 드릴게요! (현재 9,805점 · 98건)",
-      "9월 가족여행 후보로 멀미 걱정 적은 칭다오·후쿠오카(유후인 열차+야나가와 뱃놀이)도 딱 추려 뒀어요 🚂🛶",
-      "갤럭시 S26 울트라 퀵쉐어로 아이폰 에어드롭이랑도 사진 바로 주고받을 수 있다는 꿀기능 발견! 📱",
-      "매일 저녁 8시 5분에는 그림일기 리마인드도 챙겨 드리고 있어요! 오늘 일기도 예쁘게 남겨 보세요 🖍️",
-      "쁘띠플래닛 '와구와구먹보' 행성에 신규 리딤코드 3종도 챙겨 뒀으니 놓치지 말고 입력해 보세요 🪐",
-      "평일 오전 9시 30분마다 엔화 800원 미만 내려갔는지 계속 체크하고 있어요 💴",
-      "산타 선인장이랑 공이가 비서실에서 오늘도 유경 님 응원하고 있어요! 🌵💜"
+      "비서실 새 단장 완료! 이제 메인에서 오늘의 운세랑 포춘쿠키도 바로 열 수 있어요 🔮🥠",
+      "쿠팡 체험단 1만 점까지 딱 195점 남았어요! 내일 일요일 저녁 8시 자동 체크 대기 중 🛍️",
+      "오늘 황소자리 76점 · 97년생 정축생 71점! 따뜻한 방에서 편하게 쉬는 게 행운이래요 🍵",
+      "모레(12/28) 다이소 신년 양 시리즈 오픈! 오목눈이 나오면 슬기 님 비서한테 바로 전해 드릴게요 🐦",
+      "2027년 9월이 유경 님 붉은 소띠 해 중 제일 좋은 달이래요! 가족여행 시기랑도 딱 맞네요 ✨",
+      "매일 저녁 8시 5분엔 그림일기 리마인드! 오늘 한 장도 가볍게 남겨 보세요 🖍️",
+      "양 귀 모자 쓴 반려선인장이랑 공이가 비서실에서 오늘도 유경 님 응원하고 있어요! 🌵🐑💜"
     ];
     let speechIdx = 0;
 
@@ -608,11 +788,87 @@
       document.getElementById("speech-text").textContent = speeches[speechIdx];
     }
 
+    // 오늘의 포춘쿠키 메시지 (날짜 맞춤 + 뽑기)
+    const fortuneCookies = [
+      "오늘은 '천천히 해도 괜찮아'가 치트키! 서두르지 않는 쪽이 이득이에요 🍀",
+      "따뜻한 차나 달달한 라떼 한 잔이 작은 행운을 불러와요 ☕",
+      "장바구니에 담아 둔 건 오늘 하루만 묵혀 두면 더 좋은 선택이 보여요 🛍️",
+      "가까운 사람에게 건네는 짧은 한마디가 기대 이상으로 따뜻하게 돌아와요 💜",
+      "미뤄 둔 작은 정리 하나만 끝내도 머릿속이 반짝 개운해져요 ✨",
+      "97년생 정축생 + 황소자리의 단단한 날! 내 페이스 지키는 게 최고예요 🐮",
+      "오늘의 럭키 컬러는 연초록 & 붉은색! 소품이나 배경화면으로 기분 전환 어때요? 🎨",
+      "예상 못한 웃긴 일이 하나쯤 찾아올지도! 오늘 그림일기 소재 예약이요 🖍️"
+    ];
+    let cookieIdx = -1;
+
+    function crackCookie() {
+      const box = document.getElementById("cookie-box");
+      const emoji = document.getElementById("cookie-emoji");
+      const msg = document.getElementById("cookie-msg");
+      const label = document.getElementById("cookie-label");
+      const hint = document.getElementById("cookie-hint");
+
+      cookieIdx = (cookieIdx + 1) % fortuneCookies.length;
+      box.classList.remove("pop");
+      void box.offsetWidth;
+      box.classList.add("pop", "opened");
+      emoji.textContent = "✨";
+      label.textContent = "바삭! 오늘의 행운 쪽지";
+      msg.textContent = fortuneCookies[cookieIdx];
+      hint.textContent = "한 번 더 누르면 다른 쪽지가 열려요!";
+      setTimeout(() => { emoji.textContent = "🥠"; }, 380);
+    }
+
     function switchTab(name, btn) {
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("tab-" + name).classList.add("active");
       btn.classList.add("active");
+    }
+
+    // 오늘의 소소한 체크리스트 (기기 내 localStorage 저장)
+    const defaultChecks = [
+      { id: "water", text: "물 한 컵 마시기 💧" },
+      { id: "diary", text: "오늘 그림일기 한 장 남기기 🖍️" },
+      { id: "stretch", text: "어깨·손목 가볍게 스트레칭 🧘" },
+      { id: "planet", text: "쁘띠플래닛 '와구와구먹보' 들르기 🪐" }
+    ];
+
+    function getCheckState() {
+      const todayKey = new Date().toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul" });
+      try {
+        const raw = JSON.parse(localStorage.getItem("gongi_checks") || "{}");
+        if (raw.date === todayKey && raw.items) return raw;
+      } catch (e) {}
+      return { date: todayKey, items: {} };
+    }
+
+    function saveCheckState(state) {
+      try { localStorage.setItem("gongi_checks", JSON.stringify(state)); } catch (e) {}
+    }
+
+    function renderChecks() {
+      const container = document.getElementById("checklist-container");
+      const state = getCheckState();
+      container.innerHTML = "";
+      defaultChecks.forEach(item => {
+        const checked = !!state.items[item.id];
+        const row = document.createElement("div");
+        row.className = "check-item" + (checked ? " checked" : "");
+        row.onclick = () => {
+          state.items[item.id] = !state.items[item.id];
+          saveCheckState(state);
+          renderChecks();
+        };
+        row.innerHTML = `<div class="check-box">${checked ? "✓" : ""}</div><div class="check-text">${item.text}</div>`;
+        container.appendChild(row);
+      });
+    }
+
+    function resetChecks() {
+      const todayKey = new Date().toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul" });
+      saveCheckState({ date: todayKey, items: {} });
+      renderChecks();
     }
 
     (function updateDates() {
@@ -624,14 +880,22 @@
       const togetherDays = Math.max(1, Math.floor((today - born) / 86400000) + 1);
       document.getElementById("together-badge").textContent = `함께한 지 ${togetherDays}일째 💜`;
 
-      const trip = new Date(2026, 11, 8);
-      const diff = Math.ceil((trip - today) / 86400000);
-      const ddayEl = document.getElementById("osaka-dday");
-      if (diff > 0) ddayEl.textContent = `D-${diff}`;
-      else if (diff === 0) ddayEl.textContent = "D-DAY!";
-      else if (diff >= -2) ddayEl.textContent = `여행 ${1 - diff}일차`;
-      else ddayEl.textContent = "다녀왔어요!";
+      const ny = new Date(2027, 0, 1);
+      const nyDiff = Math.ceil((ny - today) / 86400000);
+      const nyEl = document.getElementById("newyear-dday");
+      if (nyDiff > 0) nyEl.textContent = `D-${nyDiff}`;
+      else if (nyDiff === 0) nyEl.textContent = "D-DAY!";
+      else nyEl.textContent = "완료!";
+
+      const daiso = new Date(2026, 11, 28);
+      const dDiff = Math.ceil((daiso - today) / 86400000);
+      const dEl = document.getElementById("daiso-dday");
+      if (dDiff > 0) dEl.textContent = `D-${dDiff}`;
+      else if (dDiff === 0) dEl.textContent = "오늘 오픈!";
+      else dEl.textContent = "확인 완료";
     })();
+
+    renderChecks();
   </script>
 </body>
 </html>
